@@ -1,14 +1,4 @@
-# 代币预测下注工具
-
-这是一个基于 Python Tkinter 的 GUI 工具，用于向 AIX Crypto 平台发送代币涨跌预测下注请求。
-
-## 功能特点
-
-- **图形化界面**：简洁直观的 GUI 界面
-- **预测下注**：支持选择涨(UP)或跌(DOWN)进行预测
-- **实时反馈**：显示下注结果和详细信息
-- **统计信息**：显示每日下注次数、限额和剩余次数
-- **操作日志**：记录所有操作和响应详情
+# AIxc预测自动下注
 
 ## 安装依赖
 
@@ -20,104 +10,33 @@ pip install -r requirements.txt
 
 1. 运行程序：
 ```bash
-python betting_gui.py
+python betting.py
 ```
 
-2. 在界面中输入你的 Session ID（从浏览器 Cookie 中获取 `privy-session` 的值）
+2. 在界面中输入你的 Session ID和你绑定的钱包地址(地址，不是私钥)
 
 3. 选择预测方向：
    - **涨 (UP)**：预测代币价格上涨
    - **跌 (DOWN)**：预测代币价格下跌
 
-4. 点击"发送预测下注"按钮
-
-5. 查看结果显示：
-   - **下注状态**：成功或失败
-   - **下注详情**：下注ID、回合ID、预测方向等
-   - **能量信息**：消耗能量、剩余能量
-   - **奖励信息**：潜在奖励（积分和能量）
-   - **每日统计**：已下注次数、每日限额、剩余次数
-
-## 界面说明
-
-### 配置信息
-- **Session ID**：从浏览器获取的会话标识，用于身份验证
-
-### 预测设置
-- **涨 (UP)**：预测代币价格将上涨
-- **跌 (DOWN)**：预测代币价格将下跌
-
-### 下注结果
-显示本次下注的详细信息：
-- 状态：下注是否成功
-- 下注ID：本次下注的唯一标识
-- 回合ID：当前游戏回合
-- 预测方向：选择的预测方向
-- 能量消耗/剩余：本次消耗和剩余的能量值
-- 连击等级和倍数：当前连击状态
-- 潜在奖励：预测正确可获得的奖励
-- **今日已下注**：今天已经下注的次数
-- **每日限额**：每天最多可下注次数
-- **剩余次数**：今天还可以下注的次数
-
-### 操作日志
-记录所有操作的时间戳和详细信息，包括请求和响应数据。
+4. 点击"自动下注"按钮
 
 ## 注意事项
 
 1. **Session ID 获取**：
    - 打开浏览器开发者工具 (F12)
    - 访问 https://hub.aixcrypto.ai/
-   - 在 Application/Storage -> Cookies 中找到 `privy-session` 的值
-   - 复制该值到程序中
+   - 先下注一次，找到bet这个打开，然后点击payload，找到session的值复制
 
-2. **每日限额**：
-   - 默认每日限额为 100 次
-   - 当剩余次数 ≤ 10 次时会显示警告颜色
-   - 用完后会弹出提示
+<img width="2222" height="1254" alt="image" src="https://github.com/user-attachments/assets/75e5072c-86da-47dc-b7a5-3cfae3e412df" />
 
-3. **网络要求**：
-   - 需要稳定的网络连接
-   - 确保可以访问 https://hub.aixcrypto.ai/
+- 复制该值到程序中
 
-## API 响应示例
+  ![img_v3_02tp_f5142faa-118b-4429-be43-32190769813g](https://github.com/user-attachments/assets/ce0d117e-9354-42ca-a0a2-24f690d664bf)
 
-```json
-{
-    "success": true,
-    "bet": {
-        "betId": 2839764,
-        "roundId": 9787,
-        "prediction": "UP",
-        "batteryCost": 0,
-        "batteryAfter": 200,
-        "comboLevel": 0,
-        "comboMultiplier": 1,
-        "discordBonus": 0,
-        "potentialReward": {
-            "credits": 10,
-            "battery": 0
-        }
-    },
-    "dailyBetCount": 25,
-    "dailyBetLimit": 100
-}
-```
 
-## 技术栈
-
-- **Python 3.x**
-- **Tkinter**：GUI 框架
-- **Requests**：HTTP 请求库
-- **Threading**：多线程处理，避免界面卡顿
-
-## 故障排除
-
-1. **请求失败**：检查 Session ID 是否正确和有效
-2. **网络错误**：检查网络连接和防火墙设置
-3. **超时**：网络不稳定，尝试重新发送
-4. **已达限额**：等待第二天重置
 
 ## 许可证
 
 仅供学习和研究使用。
+
